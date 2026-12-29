@@ -1,14 +1,18 @@
 (() => {
 const $ = id => document.getElementById(id);
-// Hide advanced options
-[['calculateDate'], ['anvBmiUnit'], ['anvPregMethod','anvPregAsOf']].forEach(ids => {
-  const boxes = ids.map(id => $(id).parentElement);
-  const grid = boxes[0].parentElement;
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'adv-btn';
-  const set = hide => { boxes.forEach(b => b.classList.toggle('adv-hidden', hide)); btn.textContent = hide ? 'Show advanced options' : 'Hide advanced options'; btn.setAttribute('aria-expanded', !hide); };
-  btn.onclick = () => set(btn.getAttribute('aria-expanded') === 'true');
-  set(true); grid.after(btn);
+// Autosave drafts for this tab only
+const KEY = 'agenovaDraft';
+const fields = ['dob','anvDob','anvBmiUnit','anvBmiAge','anvBmiWeight','anvBmiHeight','anvLmpDate','anvDueDate'];
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(fields.map(id => [id, $(id).value])))); } catch {} };
+try {
+  Object.entries(JSON.parse(sessionStorage.getItem(KEY) || '{}')).forEach(([id,v]) => { if (v && fields.includes(id)) $(id).value = v; });
+  anvUpdateBmiUnits();
+} catch {}
+document.addEventListener('input', e => { if (fields.includes(e.target.id)) save(); });
+document.addEventListener('click', e => {
+  const action = e.target.closest('button')?.getAttribute('onclick') || '';
+  if (action.includes('anvLogout')) { fields.forEach(id => { if (id !== 'anvBmiUnit') $(id).value = ''; }); sessionStorage.removeItem(KEY); }
+  else if (action.includes('Reset')) save();
 });
 
 
