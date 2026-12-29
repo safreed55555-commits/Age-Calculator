@@ -1,0 +1,118 @@
+
+        :root {
+            --primary: #4338ca;
+            --accent: #4338ca;
+            --background: #f4f5fb;
+            --text: #1c1b3a;
+            --muted: #5b5f77;
+            --shadow: 0 18px 45px rgba(28, 27, 58, .09)
+        }
+
+        body.dark {
+            --primary: #a5b4fc;
+            --accent: #a5b4fc;
+            --background: #111026;
+            --surface: #1b1a36;
+            --surface2: #24234a;
+            --text: #f5f5ff;
+            --muted: #b4b6d0
+        }
+
+        .background-orb,
+        .hero-badge,
+        .stat-icon {
+            display: none
+        }
+
+        h1,
+        h2,
+        .age-text,
+        .anv-big {
+            font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif
+        }
+
+        .hero {
+            padding: 56px 0 34px
+        }
+
+        .hero h1 {
+            letter-spacing: -1px;
+            font-weight: 700
+        }
+
+        .hero-gradient,
+        .age-text,
+        .anv-big,
+        .anv-bmi-big,
+        .logo-name {
+            background: none;
+            animation: none;
+            color: var(--primary);
+            -webkit-text-fill-color: currentColor
+        }
+
+        .calculate-btn,
+        .anv-btn-primary,
+        .anv-primary,
+        .agenova-login-link,
+        .logo-mark,
+        .anv-dash-mark {
+            background: #4338ca;
+            box-shadow: none;
+            color: #fff
+        }
+
+        .anv-auth-visual {
+            background: #312e81
+        }
+
+        .calculator,
+        body.dark .calculator {
+            background: var(--surface);
+            border-radius: 20px
+        }
+
+        .exact-age,
+        .anv-hero-result {
+            background: var(--surface2);
+            border: 0;
+            border-bottom: 4px solid #f59e0b;
+            border-radius: 14px
+        }
+
+        .exact-age::before {
+            display: none
+        }
+
+        .stat:hover,
+        .feature:hover,
+        .btn:hover {
+            transform: none
+        }
+
+        #calculator,
+        #features,
+        #faq {
+            scroll-margin-top: 90px
+        }
+
+        :focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        @media print {
+
+            .anv-dash-tabs,
+            .anv-actions {
+                display: none !important
+            }
+        }

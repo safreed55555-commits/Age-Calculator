@@ -1,0 +1,6 @@
+
+.adv-hidden{display:none!important}
+.adv-btn{background:none;border:0;color:var(--primary);font-weight:800;cursor:pointer;margin-top:12px;padding:6px 0}
+#tour{position:fixed;right:16px;bottom:16px;z-index:8000;max-width:300px;background:var(--surface);color:var(--text);border:2px solid var(--primary);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+#tour button{margin:12px 8px 0 0}
+.tour-mark{outline:3px solid #f59e0b;outline-offset:4px}
