@@ -4,3 +4,15 @@
 #tour{position:fixed;right:16px;bottom:16px;z-index:8000;max-width:300px;background:var(--surface);color:var(--text);border:2px solid var(--primary);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
 #tour button{margin:12px 8px 0 0}
 .tour-mark{outline:3px solid #f59e0b;outline-offset:4px}
+
+/* Colourful dark mode */
+body.dark{--primary:#c4b5fd;--accent:#22d3ee;--background:#0f0a24;--surface:#1a1440;--surface2:#261d57;background:radial-gradient(circle at 10% 0,#3b1578 0,transparent 45%),radial-gradient(circle at 95% 35%,#064e63 0,transparent 45%),#0f0a24}
+body.dark .hero-gradient,body.dark .logo-name,body.dark .age-text,body.dark .anv-big,body.dark .anv-bmi-big{background:linear-gradient(90deg,#f472b6,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.dark .calculate-btn,body.dark .anv-btn-primary,body.dark .anv-primary,body.dark .agenova-login-link,body.dark .logo-mark,body.dark .anv-dash-mark{background:linear-gradient(135deg,#db2777,#7c3aed,#0891b2)}
+body.dark .calculator,body.dark .feature,body.dark .anv-panel,body.dark .faq-item{border-color:#6d55c7}
+body.dark :is(.stat,.anv-stat,.feature,.countdown-box,.anv-extra-card):nth-child(3n+1){border-top:4px solid #f472b6}
+body.dark :is(.stat,.anv-stat,.feature,.countdown-box,.anv-extra-card):nth-child(3n+2){border-top:4px solid #22d3ee}
+body.dark :is(.stat,.anv-stat,.feature,.countdown-box,.anv-extra-card):nth-child(3n){border-top:4px solid #fbbf24}
+body.dark :is(.stat,.countdown-box):nth-child(3n+1) :is(.stat-value,.countdown-number){color:#f9a8d4}
+body.dark :is(.stat,.countdown-box):nth-child(3n+2) :is(.stat-value,.countdown-number){color:#67e8f9}
+body.dark :is(.stat,.countdown-box):nth-child(3n) :is(.stat-value,.countdown-number){color:#fcd34d}
